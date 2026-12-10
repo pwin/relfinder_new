@@ -1,0 +1,266 @@
+# Middlemarch: a land-ownership example for RelFinder.
+#
+# The people, estates and documents are from George Eliot's novel Middlemarch (1871–72),
+# which is in the public domain. The facts are the plot's, simplified into triples; the
+# vocabulary is made up for the example.
+#
+# The question is the one an investigator asks of any estate: who owns Stone Court, how did
+# they come by it, and where did the money come from? The answer runs through two wills, a
+# sale, a banker's first marriage, a pawnbroking business that dealt in stolen goods, and a
+# blackmailer who dies in the house.
+#
+# Classes are stated with their superclasses too, as DBpedia does, so the class filter has
+# something to tidy.
+
+@prefix mm:   <https://example.org/middlemarch/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# --- Classes --------------------------------------------------------------------------
+
+mm:Agent        a rdfs:Class ; rdfs:label "Agent" .
+mm:Person       a rdfs:Class ; rdfs:label "Person" ; rdfs:subClassOf mm:Agent .
+mm:Landowner    a rdfs:Class ; rdfs:label "Landowner" ; rdfs:subClassOf mm:Person .
+mm:Tenant       a rdfs:Class ; rdfs:label "Tenant farmer" ; rdfs:subClassOf mm:Person .
+mm:LandAgent    a rdfs:Class ; rdfs:label "Land agent" ; rdfs:subClassOf mm:Person .
+mm:Banker       a rdfs:Class ; rdfs:label "Banker" ; rdfs:subClassOf mm:Person .
+mm:Clergyman    a rdfs:Class ; rdfs:label "Clergyman" ; rdfs:subClassOf mm:Person .
+mm:Doctor       a rdfs:Class ; rdfs:label "Doctor" ; rdfs:subClassOf mm:Person .
+mm:Servant      a rdfs:Class ; rdfs:label "Servant" ; rdfs:subClassOf mm:Person .
+mm:Organisation a rdfs:Class ; rdfs:label "Organisation" ; rdfs:subClassOf mm:Agent .
+mm:Business     a rdfs:Class ; rdfs:label "Business" ; rdfs:subClassOf mm:Organisation .
+mm:Hospital     a rdfs:Class ; rdfs:label "Hospital" ; rdfs:subClassOf mm:Organisation .
+mm:Newspaper    a rdfs:Class ; rdfs:label "Newspaper" ; rdfs:subClassOf mm:Organisation .
+mm:Land         a rdfs:Class ; rdfs:label "Land" .
+mm:Estate       a rdfs:Class ; rdfs:label "Estate" ; rdfs:subClassOf mm:Land .
+mm:Farm         a rdfs:Class ; rdfs:label "Farm" ; rdfs:subClassOf mm:Land .
+mm:Place        a rdfs:Class ; rdfs:label "Place" .
+mm:Document     a rdfs:Class ; rdfs:label "Document" .
+mm:Will         a rdfs:Class ; rdfs:label "Will" ; rdfs:subClassOf mm:Document .
+mm:Codicil      a rdfs:Class ; rdfs:label "Codicil" ; rdfs:subClassOf mm:Document .
+mm:Event        a rdfs:Class ; rdfs:label "Event" .
+mm:Sale         a rdfs:Class ; rdfs:label "Sale" ; rdfs:subClassOf mm:Event .
+mm:Death        a rdfs:Class ; rdfs:label "Death" ; rdfs:subClassOf mm:Event .
+
+# --- Properties -----------------------------------------------------------------------
+
+mm:owns           rdfs:label "owns" .
+mm:formerlyOwned  rdfs:label "formerly owned" .
+mm:gaveUp         rdfs:label "gave up" .
+mm:livesAt        rdfs:label "lives at" .
+mm:tenantOf       rdfs:label "tenant of" .
+mm:partOf         rdfs:label "part of" .
+mm:locatedIn      rdfs:label "located in" .
+mm:managedBy      rdfs:label "managed by" .
+mm:assistantTo    rdfs:label "assistant to" .
+mm:housekeeperAt  rdfs:label "housekeeper at" .
+mm:madeBy         rdfs:label "made by" .
+mm:leaves         rdfs:label "leaves" .
+mm:beneficiary    rdfs:label "beneficiary" .
+mm:revokes        rdfs:label "revokes" .
+mm:refusedToBurn  rdfs:label "refused to burn" .
+mm:concerns       rdfs:label "concerns" .
+mm:names          rdfs:label "names" .
+mm:affects        rdfs:label "affects" .
+mm:seller         rdfs:label "seller" .
+mm:buyer          rdfs:label "buyer" .
+mm:landSold       rdfs:label "land sold" .
+mm:childOf        rdfs:label "child of" .
+mm:grandsonOf     rdfs:label "grandson of" .
+mm:spouseOf       rdfs:label "married to" .
+mm:sisterOf       rdfs:label "sister of" .
+mm:auntOf         rdfs:label "aunt of" .
+mm:nieceOf        rdfs:label "niece of" .
+mm:stepfatherOf   rdfs:label "stepfather of" .
+mm:fortuneFrom    rdfs:label "fortune came from" .
+mm:ranAwayFrom    rdfs:label "ran away from" .
+mm:traced         rdfs:label "traced" .
+mm:paidForSilence rdfs:label "paid for the silence of" .
+mm:hidWhereabouts rdfs:label "kept secret the whereabouts of" .
+mm:blackmailed    rdfs:label "blackmailed" .
+mm:offeredMoneyTo rdfs:label "offered money to" .
+mm:lentMoneyTo    rdfs:label "lent money to" .
+mm:deceased       rdfs:label "who died" .
+mm:place          rdfs:label "where" .
+mm:attendedBy     rdfs:label "attended by" .
+mm:director       rdfs:label "director" .
+mm:backedBy       rdfs:label "backed by" .
+mm:editedBy       rdfs:label "edited by" .
+mm:ownedBy        rdfs:label "owned by" .
+mm:rectorOf       rdfs:label "rector of" .
+mm:presentedTo    rdfs:label "gave the living to" .
+mm:mayorOf        rdfs:label "mayor of" .
+mm:nephewByMarriageOf rdfs:label "nephew by marriage of" .
+
+# --- Stone Court: the estate in question ----------------------------------------------
+
+mm:StoneCourt a mm:Estate, mm:Land ; rdfs:label "Stone Court" ;
+    mm:locatedIn mm:Middlemarch .
+
+mm:PeterFeatherstone a mm:Landowner, mm:Person, mm:Agent ; rdfs:label "Peter Featherstone" ;
+    mm:formerlyOwned mm:StoneCourt ;
+    mm:spouseOf mm:FirstMrsFeatherstone , mm:SecondMrsFeatherstone .
+
+mm:FirstMrsFeatherstone a mm:Person, mm:Agent ; rdfs:label "Featherstone's first wife" ;
+    mm:sisterOf mm:CalebGarth .
+
+mm:SecondMrsFeatherstone a mm:Person, mm:Agent ; rdfs:label "Featherstone's second wife" ;
+    mm:sisterOf mm:LucyVincy .
+
+mm:EarlierWill a mm:Will, mm:Document ; rdfs:label "Featherstone's earlier will" ;
+    mm:madeBy mm:PeterFeatherstone ;
+    mm:beneficiary mm:FredVincy .
+
+mm:LastWill a mm:Will, mm:Document ; rdfs:label "Featherstone's last will" ;
+    mm:madeBy mm:PeterFeatherstone ;
+    mm:revokes mm:EarlierWill ;
+    mm:leaves mm:StoneCourt ;
+    mm:beneficiary mm:JoshuaRigg .
+
+mm:JoshuaRigg a mm:Landowner, mm:Person, mm:Agent ; rdfs:label "Joshua Rigg Featherstone" ;
+    mm:childOf mm:PeterFeatherstone ;
+    mm:formerlyOwned mm:StoneCourt .
+
+mm:SaleOfStoneCourt a mm:Sale, mm:Event ; rdfs:label "Sale of Stone Court" ;
+    mm:seller mm:JoshuaRigg ;
+    mm:buyer mm:NicholasBulstrode ;
+    mm:landSold mm:StoneCourt .
+
+mm:NicholasBulstrode a mm:Banker, mm:Landowner, mm:Person, mm:Agent ; rdfs:label "Nicholas Bulstrode" ;
+    mm:owns mm:StoneCourt ;
+    mm:spouseOf mm:MrsDunkirk , mm:HarrietBulstrode ;
+    mm:fortuneFrom mm:DunkirkBusiness ;
+    mm:hidWhereabouts mm:SarahDunkirk ;
+    mm:paidForSilence mm:JohnRaffles ;
+    mm:offeredMoneyTo mm:WillLadislaw ;
+    mm:lentMoneyTo mm:TertiusLydgate .
+
+mm:MrsAbel a mm:Servant, mm:Person, mm:Agent ; rdfs:label "Mrs Abel" ;
+    mm:housekeeperAt mm:StoneCourt .
+
+# --- Where the money came from --------------------------------------------------------
+
+mm:MrsDunkirk a mm:Person, mm:Agent ; rdfs:label "Mrs Dunkirk" ;
+    mm:formerlyOwned mm:DunkirkBusiness .
+
+mm:DunkirkBusiness a mm:Business, mm:Organisation, mm:Agent ;
+    rdfs:label "The Dunkirks' pawnbroking business" ;
+    rdfs:comment "A pawnbroker's that received stolen goods. Bulstrode worked in it, then married the owner's widow." ;
+    mm:locatedIn mm:London .
+
+mm:SarahDunkirk a mm:Person, mm:Agent ; rdfs:label "Sarah Dunkirk" ;
+    mm:childOf mm:MrsDunkirk ;
+    mm:ranAwayFrom mm:MrsDunkirk .
+
+mm:JohnRaffles a mm:Person, mm:Agent ; rdfs:label "John Raffles" ;
+    mm:traced mm:SarahDunkirk ;
+    mm:blackmailed mm:NicholasBulstrode ;
+    mm:stepfatherOf mm:JoshuaRigg .
+
+mm:DeathOfRaffles a mm:Death, mm:Event ; rdfs:label "Death of Raffles" ;
+    mm:deceased mm:JohnRaffles ;
+    mm:place mm:StoneCourt ;
+    mm:attendedBy mm:TertiusLydgate , mm:MrsAbel .
+
+mm:WillLadislaw a mm:Person, mm:Agent ; rdfs:label "Will Ladislaw" ;
+    mm:childOf mm:SarahDunkirk ;
+    mm:grandsonOf mm:AuntJulia .
+
+mm:AuntJulia a mm:Person, mm:Agent ; rdfs:label "Julia Ladislaw (Casaubon's aunt)" ;
+    mm:auntOf mm:EdwardCasaubon .
+
+# --- Lowick, Tipton and Freshitt ------------------------------------------------------
+
+mm:EdwardCasaubon a mm:Clergyman, mm:Landowner, mm:Person, mm:Agent ; rdfs:label "Edward Casaubon" ;
+    mm:formerlyOwned mm:LowickManor ;
+    mm:rectorOf mm:Lowick ;
+    mm:spouseOf mm:DorotheaBrooke .
+
+mm:LowickManor a mm:Estate, mm:Land ; rdfs:label "Lowick Manor" ;
+    mm:locatedIn mm:Lowick .
+
+mm:CasaubonCodicil a mm:Codicil, mm:Document ; rdfs:label "Casaubon's codicil" ;
+    rdfs:comment "Dorothea loses Casaubon's property if she marries Will Ladislaw." ;
+    mm:madeBy mm:EdwardCasaubon ;
+    mm:concerns mm:LowickManor ;
+    mm:affects mm:DorotheaBrooke ;
+    mm:names mm:WillLadislaw .
+
+mm:DorotheaBrooke a mm:Person, mm:Agent ; rdfs:label "Dorothea Brooke" ;
+    mm:nieceOf mm:ArthurBrooke ;
+    mm:spouseOf mm:WillLadislaw ;
+    mm:gaveUp mm:LowickManor ;
+    mm:presentedTo mm:CamdenFarebrother ;
+    mm:lentMoneyTo mm:TertiusLydgate .
+
+mm:CeliaBrooke a mm:Person, mm:Agent ; rdfs:label "Celia Brooke" ;
+    mm:sisterOf mm:DorotheaBrooke ;
+    mm:spouseOf mm:SirJamesChettam .
+
+mm:ArthurBrooke a mm:Landowner, mm:Person, mm:Agent ; rdfs:label "Arthur Brooke" ;
+    mm:owns mm:TiptonEstate .
+
+mm:TiptonEstate a mm:Estate, mm:Land ; rdfs:label "Tipton Grange and estate" ;
+    mm:locatedIn mm:Tipton ;
+    mm:managedBy mm:CalebGarth .
+
+mm:FreemansEnd a mm:Farm, mm:Land ; rdfs:label "Freeman's End" ;
+    mm:partOf mm:TiptonEstate .
+
+mm:Dagley a mm:Tenant, mm:Person, mm:Agent ; rdfs:label "Dagley" ;
+    mm:tenantOf mm:FreemansEnd .
+
+mm:SirJamesChettam a mm:Landowner, mm:Person, mm:Agent ; rdfs:label "Sir James Chettam" ;
+    mm:owns mm:FreshittHall .
+
+mm:FreshittHall a mm:Estate, mm:Land ; rdfs:label "Freshitt Hall" ;
+    mm:locatedIn mm:Freshitt ;
+    mm:managedBy mm:CalebGarth .
+
+mm:Pioneer a mm:Newspaper, mm:Organisation, mm:Agent ; rdfs:label "The Middlemarch Pioneer" ;
+    mm:ownedBy mm:ArthurBrooke ;
+    mm:editedBy mm:WillLadislaw .
+
+mm:CamdenFarebrother a mm:Clergyman, mm:Person, mm:Agent ; rdfs:label "Camden Farebrother" .
+
+# --- The Garths and the Vincys --------------------------------------------------------
+
+mm:CalebGarth a mm:LandAgent, mm:Person, mm:Agent ; rdfs:label "Caleb Garth" .
+
+mm:MaryGarth a mm:Person, mm:Agent ; rdfs:label "Mary Garth" ;
+    mm:childOf mm:CalebGarth ;
+    mm:refusedToBurn mm:LastWill ;
+    mm:spouseOf mm:FredVincy .
+
+mm:FredVincy a mm:Person, mm:Agent ; rdfs:label "Fred Vincy" ;
+    mm:childOf mm:WalterVincy , mm:LucyVincy ;
+    mm:nephewByMarriageOf mm:PeterFeatherstone ;
+    mm:assistantTo mm:CalebGarth ;
+    mm:livesAt mm:StoneCourt .
+
+mm:RosamondVincy a mm:Person, mm:Agent ; rdfs:label "Rosamond Vincy" ;
+    mm:childOf mm:WalterVincy ;
+    mm:spouseOf mm:TertiusLydgate .
+
+mm:WalterVincy a mm:Person, mm:Agent ; rdfs:label "Walter Vincy" ;
+    mm:mayorOf mm:Middlemarch ;
+    mm:spouseOf mm:LucyVincy .
+
+mm:LucyVincy a mm:Person, mm:Agent ; rdfs:label "Lucy Vincy" .
+
+mm:HarrietBulstrode a mm:Person, mm:Agent ; rdfs:label "Harriet Bulstrode" ;
+    mm:sisterOf mm:WalterVincy .
+
+mm:TertiusLydgate a mm:Doctor, mm:Person, mm:Agent ; rdfs:label "Tertius Lydgate" .
+
+mm:FeverHospital a mm:Hospital, mm:Organisation, mm:Agent ; rdfs:label "The New Fever Hospital" ;
+    mm:director mm:TertiusLydgate ;
+    mm:backedBy mm:NicholasBulstrode , mm:DorotheaBrooke ;
+    mm:locatedIn mm:Middlemarch .
+
+# --- Places ---------------------------------------------------------------------------
+
+mm:Middlemarch a mm:Place ; rdfs:label "Middlemarch" .
+mm:Lowick a mm:Place ; rdfs:label "Lowick" .
+mm:Tipton a mm:Place ; rdfs:label "Tipton" .
+mm:Freshitt a mm:Place ; rdfs:label "Freshitt" .
+mm:London a mm:Place ; rdfs:label "London" .

@@ -1,0 +1,25 @@
+# Changelog
+
+## 0.3.0 — 8 November 2026
+
+- **Ego networks.** Giving the same input twice is no longer an error: it shows that node's ego network. That is everything the node is the subject of (resources, and values in the chosen language), plus the links among those neighbours and from them back to the node. Other inputs are searched as before, so X, X, Y gives X's ego network and the paths between X and Y. The node's own name is not repeated as a separate box.
+- **Double-click** a node in the picture to add its ego network to the current graph; the info panel's *Show its neighbours* does the same. Releasing a pinned node, which double-click used to do, is now **P** or **Re-layout**.
+- **Ego networks are filtered like everything else.** They have their own row on the Length tab. Their neighbours obey the class, link, source and hidden-node filters. Things reached only from a double-clicked found node count under connectivity *no input*.
+- **Values** (dates, numbers, yes/no) are drawn as pale, dashed boxes.
+- **Neighbours in an ego network** (Search settings, default 100 per source) caps how many are fetched. Links accept `ego=<iri>` and `egolimit=`, and a repeated `t=` works too.
+- A single input sits in the middle of the picture.
+
+## 0.2.0 — 8 November 2026
+
+- **Links that set up a search.** The address can load RDF into the local store (`?data=<url>`, or `?dot=<url>` as in the Turtle Editor Viewer), name the inputs (`t=`), add endpoints (`endpoint=`), and set the path length, path shapes, results per query and link types to ignore. A search runs at once when two or more inputs are given. The full list is in `src/links.ts` and the guide.
+- **A GitHub page address for a file** is turned into its raw address, in links and in *Load URL* alike.
+- **Copy link** now writes a self-contained query string, naming the endpoints and data files by address, so it works in a browser that has never been set up. Older `#t=…` links still work.
+- **The Bookshop Trail example** loads the dataset shared by the Semantechs SPARQL, SHACL and Ontology courses from its GitHub repository.
+- **Never follow** in Search settings lists link types left out of every search. A link's `ignore=`, an example, and *exclude* on the Link tab all add to it.
+- **Inputs given only by IRI** take their real names from the data.
+- **The Semantechs emblem** links to semantechs.co.uk. A **?** button opens the guide, which credits the original RelFinder's authors.
+- **The Glenbeag example** is replaced by *Middlemarch*.
+
+## 0.1.0 — 8 November 2026
+
+First version: a rebuild of RelFinder for current browsers, searching up to five SPARQL endpoints and a local HOLOS store compiled to WebAssembly.

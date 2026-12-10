@@ -1,0 +1,155 @@
+/* The palette and type of turtle-editor-viewer, as tokens. */
+:root {
+  --text: #213547;
+  --label: #495057;
+  --muted: #6c757d;
+  --bg: #ffffff;
+  --panel: #f8f9fa;
+  --border: #e1e5e9;
+  --input-border: #ced4da;
+  --accent: #646cff;
+  --accent-hover: #535bf2;
+  --accent-active: #4c4fad;
+  --ok: #198754;
+  --error: #dc3545;
+  --highlight: #d2001e;
+  --focus: #cdffc1;
+  --focus-hover: #e3ffd6;
+
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.45;
+  font-weight: 400;
+  color-scheme: light;
+  color: var(--text);
+  background-color: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  min-width: 320px;
+}
+
+button {
+  font: inherit;
+  font-size: 11px;
+  background-color: var(--accent);
+  border: none;
+  color: #ffffff;
+  padding: 3px 9px;
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+
+button:hover {
+  background-color: var(--accent-hover);
+}
+
+button:active {
+  background-color: var(--accent-active);
+}
+
+button:disabled {
+  background-color: #b6b9f5;
+  cursor: default;
+}
+
+button.secondary {
+  background: #ffffff;
+  color: var(--label);
+  border: 1px solid var(--input-border);
+}
+
+button.secondary:hover {
+  background: var(--panel);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+button.link {
+  background: none;
+  color: var(--accent);
+  padding: 0 2px;
+}
+
+button.link:hover {
+  text-decoration: underline;
+}
+
+button.danger {
+  background: #ffffff;
+  color: var(--error);
+  border: 1px solid #f1aeb5;
+}
+
+button.danger:hover {
+  background: #fff5f5;
+}
+
+input[type='text'],
+input[type='url'],
+input[type='number'],
+select,
+textarea {
+  font: inherit;
+  font-size: 12px;
+  background-color: #ffffff;
+  border: 1px solid var(--input-border);
+  color: var(--label);
+  padding: 4px 6px;
+  border-radius: 3px;
+  min-width: 0;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+canvas:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(100, 108, 255, 0.25);
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--accent);
+}
+
+input[type='range'] {
+  accent-color: var(--accent);
+}
+
+textarea {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 11px;
+  resize: vertical;
+}
+
+code,
+pre {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 11px;
+}
+
+a {
+  color: var(--accent);
+}

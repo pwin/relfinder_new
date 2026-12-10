@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RelFinder - How to use it</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #f9f9f9;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        h1 {
+            border-bottom: 2px solid #eaecef;
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        h2 {
+            border-bottom: 1px solid #eaecef;
+            padding-bottom: 0.3rem;
+            margin-top: 2rem;
+        }
+        code {
+            background-color: #f0f0f0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+            font-size: 0.9em;
+        }
+        ul, ol {
+            padding-left: 2rem;
+        }
+        li {
+            margin-bottom: 0.5rem;
+        }
+        a {
+            color: #4c4fad;
+        }
+        .logo {
+            height: 50px;
+            margin-right: 15px;
+            vertical-align: middle;
+        }
+        .container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .credit {
+            background-color: #f6f7ff;
+            border-left: 4px solid #646cff;
+            padding: 0.8rem 1.2rem;
+            border-radius: 4px;
+        }
+        .toc {
+            columns: 2;
+            column-gap: 2rem;
+        }
+        .toc li {
+            margin-bottom: 0.25rem;
+            break-inside: avoid;
+        }
+        kbd {
+            border: 1px solid #ccc;
+            border-bottom-width: 2px;
+            border-radius: 3px;
+            padding: 0 0.35rem;
+            font-size: 0.85em;
+            background: #fafafa;
+        }
+        .swatch {
+            display: inline-block;
+            width: 0.9em;
+            height: 0.9em;
+            border-radius: 3px;
+            vertical-align: -0.1em;
+            margin-right: 0.2em;
+        }
+        .refs li {
+            margin-bottom: 0.9rem;
+        }
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #666;
+            border-top: 1px solid #eaecef;
+            padding-top: 1rem;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0.5rem; }
+            .container { padding: 1rem; }
+            .toc { columns: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><a href="https://semantechs.co.uk" target="_blank" rel="noopener"><img src="images/semantechsLogo.jpeg" alt="Semantechs" class="logo" /></a> RelFinder: how to use it</h1>
+
+        <p><strong>RelFinder</strong> answers one question: <em>how are these things connected?</em> Choose two or more things, such as people, companies, places or pieces of land, and say how many links may lie between them. RelFinder then finds every path that joins them in a knowledge graph and draws the paths as a picture you can explore. You can then filter the picture by the kind of link, the kind of thing, the length of the path and where the facts came from.</p>
+
+        <p>It searches up to five public SPARQL endpoints, such as DBpedia and Wikidata, and data of your own that you load into the page, all at once and in one picture. Your own data is searched inside your browser by HOLOS, a triplestore compiled to WebAssembly, so it never leaves your machine.</p>
+
+        <div class="credit">
+            <p><strong>Where RelFinder comes from.</strong> RelFinder was created by <strong>Philipp Heim, Sebastian Hellmann, Jens Lehmann, Steffen Lohmann and Timo Stegemann</strong>, at the Universities of Stuttgart, Leipzig and Duisburg-Essen, and presented in their 2009 paper <em>RelFinder: Revealing Relationships in RDF Knowledge Bases</em>. <strong>Steffen Lohmann, Philipp Heim, Timo Stegemann and Jürgen Ziegler</strong> described its interface in <em>The RelFinder User Interface</em> (2010). It grew out of the DBpedia Relationship Finder of <strong>Jens Lehmann, Jörg Schüppel and Sören Auer</strong> (2007).</p>
+            <p>This is a new version, written from scratch for today's browsers, because the original was built in Adobe Flash, which no browser now runs. It follows their design closely: how paths are searched, the filters, the way the picture grows and how it highlights. It adds several sources at once and your own data. Their full references are in <a href="#credits">section 10</a>.</p>
+        </div>
+
+        <h2>Contents</h2>
+        <ol class="toc">
+            <li><a href="#start">Getting started</a></li>
+            <li><a href="#inputs">Choosing what to relate</a></li>
+            <li><a href="#distance">How far to look</a></li>
+            <li><a href="#picture">Reading the picture</a></li>
+            <li><a href="#filters">Filtering</a></li>
+            <li><a href="#sources">Sources: endpoints and your own data</a></li>
+            <li><a href="#sharing">Keeping, sharing and repeating a search</a></li>
+            <li><a href="#speed">Speed</a></li>
+            <li><a href="#privacy">Where your data goes</a></li>
+            <li><a href="#credits">Credits and references</a></li>
+        </ol>
+
+        <h2 id="start">1. Getting started</h2>
+
+        <p>The quickest way in is an example. Open <strong>Examples</strong> on the <strong>Find</strong> tab and choose <strong>Who owns Stone Court?</strong>. It loads a small dataset drawn from George Eliot's novel <em>Middlemarch</em> and asks how Will Ladislaw, Mary Garth and the Stone Court estate are connected. The answer runs through two wills, a sale, a banker's first marriage and a blackmailer. It needs no network: everything happens in your browser, and it takes a fraction of a second.</p>
+
+        <p><strong>The Bookshop Trail</strong> example runs a search over the knowledge graph shared by the Semantechs <a href="https://semantechs.co.uk/SPARQL_Course/" target="_blank" rel="noopener">SPARQL</a>, SHACL and Ontology courses: invented bookshops in real British towns, with their authors, books, events and stock. The example fetches the data from the <a href="https://github.com/pwin/SPARQL_Course" target="_blank" rel="noopener">course repository on GitHub</a> and asks how two authors, Ines Calloway and Agnes Varden, connect to the Ex Libris bookshop. The search itself runs in your browser.</p>
+
+        <h3>What you're looking at</h3>
+        <ul>
+            <li><strong>The left panel</strong> has three tabs:
+                <ul>
+                    <li><strong>Find</strong>: the things to relate, the search settings, the filters and details of whatever you've clicked;</li>
+                    <li><strong>Sources</strong>: where RelFinder looks;</li>
+                    <li><strong>Log</strong>: every query sent, and how it went.</li>
+                </ul>
+                Drag the bar between the panel and the picture to make the panel wider or narrower.</li>
+            <li><strong>The picture</strong> fills the rest. The things you asked about are the blue boxes, and everything RelFinder found between them grows around them as answers arrive.</li>
+            <li><strong>The status box</strong>, top right, says what is happening: <em>Searching for relations</em>, <em>Fetching labels and classes</em> or <em>Idle</em>. It also shows how many paths were found and how long the search took. Click it to open the log.</li>
+        </ul>
+
+        <h2 id="inputs">2. Choosing what to relate</h2>
+
+        <p>Type a name into the first box. After two letters and a short pause, suggestions arrive from every source that is switched on. A coloured dot shows which source each one came from. Pick one with the mouse, or with the arrow keys and <kbd>Enter</kbd>. Under the box you'll see the identifier (IRI) of the thing you chose.</p>
+        <ul>
+            <li><strong>Already know the identifier?</strong> Paste it: a full IRI such as <code>http://dbpedia.org/resource/Berlin</code>, or a short form such as <code>dbr:Berlin</code>, <code>wd:Q42</code> or <code>mm:StoneCourt</code>.</li>
+            <li><strong>More than two.</strong> <em>+ Add input</em> adds another box, up to ten. RelFinder searches between <em>every pair</em>, so three inputs mean three searches. The <em>Connectivity</em> filter (<a href="#filters">section 5</a>) then tells you which resources link all of them.</li>
+            <li id="ego"><strong>The same thing twice: its ego network.</strong> Give one thing in two boxes and RelFinder shows its <em>ego network</em>, and a note under the second box says so. That is everything the thing is the subject of: every resource it links to, and its values, such as dates, numbers and names in your language. It also shows the links among those neighbours, and from them back to it. Its name isn't repeated as a separate box, because it's already on the thing's own box. With other inputs alongside, say Ines Calloway twice and Ex Libris once, you get the paths between the different inputs as well. <em>Neighbours in an ego network</em>, under Search settings, sets how many neighbours are fetched from each source; 100 by default. You can also double-click any thing in the picture to add its ego network (<a href="#picture">section 4</a>).</li>
+            <li><strong>Typed a name but didn't pick?</strong> When you press <em>Find relations</em>, a name that exactly matches one suggestion is taken. Otherwise the box turns red and asks you to choose.</li>
+        </ul>
+        <p>Where the suggestions come from depends on the source. For DBpedia they come from Wikipedia's title search, because DBpedia's resources are named after Wikipedia articles. For Wikidata they come from Wikidata's own search. For your own data, RelFinder searches an index of names it builds when the data is loaded.</p>
+
+        <h2 id="distance">3. How far to look</h2>
+
+        <p><strong>Maximum links between inputs</strong> is the slider under the boxes. One link means "directly connected". Three means up to two things in between. The line beneath the slider says how many queries the search will send. Each extra link adds more, and long paths can be slow on busy public endpoints, so start short and lengthen if you need to.</p>
+
+        <h3>Search settings</h3>
+        <ul>
+            <li><strong>Path shapes.</strong> Links have a direction: Fred <em>is assistant to</em> Caleb, not the other way round. The original RelFinder only looked for paths whose direction changes at most once. For example, both people point at the same company, or one points along a chain to the other. That is the default here. <strong>Every direction pattern</strong> also finds paths that double back more than once. The <em>Middlemarch</em> example needs it: Will Ladislaw is the <em>child of</em> Sarah, who is the <em>child of</em> Mrs Dunkirk, whom Bulstrode <em>married</em>, and Bulstrode <em>owns</em> Stone Court. With that switched off, the money trail never appears. It costs more queries from three links up.</li>
+            <li><strong>Results per query</strong> is the most paths of one shape to fetch from one source; 20 by default. The original used 10.</li>
+            <li><strong>Avoid cycles</strong> stops a path passing through the same thing twice, or back through one of your inputs. Leave it on.</li>
+            <li><strong>Let paths meet at a shared value</strong> lets two things connect through a shared date, number or name. That is usually a coincidence, so it is off by default.</li>
+            <li><strong>Hide new link types after … paths.</strong> This is the original's guard against clutter. Once the picture holds this many paths, any link type or length that turns up for the first time starts hidden. A notice under the status box offers to show them all. Set it to 0 to switch it off.</li>
+            <li><strong>Use cached answers.</strong> Answers from endpoints are kept in your browser for a week, so a repeated search returns almost at once (<a href="#speed">section 8</a>).</li>
+            <li><strong>Never follow.</strong> This lists link types left out of every search, on every source. It fills from <em>exclude</em> on the Link tab, from a link's <code>ignore=</code> (<a href="#links">section 7</a>), and from the Bookshop Trail example, which leaves out geometry and vocabulary links. Click × to follow a link type again.</li>
+            <li><strong>Never pass through.</strong> This lists anything you've excluded from searches (<a href="#picture">section 4</a>). Click × to allow it again.</li>
+        </ul>
+        <p>Press <strong>Find relations</strong> to start, or <kbd>Enter</kbd> in any box. While a search runs, the button becomes <strong>Stop</strong>.</p>
+
+        <h2 id="picture">4. Reading the picture</h2>
+        <ul>
+            <li><strong>Your inputs</strong> are the blue boxes, pinned round an oval as in the original.</li>
+            <li><strong>Things found</strong> are the grey boxes. A name in grey text is a first guess taken from the identifier; it darkens when the real label arrives.</li>
+            <li><strong>Values</strong>, such as a date, a number or a yes/no, appear in an ego network as pale boxes with dashed borders. They are facts about a thing rather than things themselves.</li>
+            <li><strong>Links</strong> are the lines, each with its own small label box, and the arrow points the way the fact is stated. "Mary Garth → refused to burn → Featherstone's last will" reads along the arrows.</li>
+            <li><strong>Coloured dots</strong> inside a box, shown when more than one source is in use, say which sources found it, in the colours set on the <em>Sources</em> tab.</li>
+            <li>New things <strong>fade in</strong> beside what they connect to, so the picture grows rather than jumps. Once everything has settled, the view fits itself to the window, unless you have moved it yourself.</li>
+        </ul>
+
+        <h3>Getting around</h3>
+        <ul>
+            <li><strong>Click</strong> a found thing to select it. Every path through it turns red, and its details appear at the bottom of the <em>Find</em> tab. Click it again, or press <kbd>Esc</kbd>, to clear the selection.</li>
+            <li><strong>Click a link label</strong> to see every link between those two things.</li>
+            <li><strong>Double-click</strong> a thing to add its ego network to the picture: everything it links to, and the links among those (<a href="#ego">section 2</a>). What is already there stays. It works for things found along the way as well as for your inputs, and the info panel's <em>Show its neighbours</em> button does the same.</li>
+            <li><strong>Drag</strong> a box to move it. It then stays where you put it, marked by a small dot in its corner. Press <kbd>P</kbd> to let it go, or <em>Re-layout</em> to let everything go.</li>
+            <li><strong>Scroll</strong> to zoom, and <strong>drag the background</strong> to move around. When you zoom far out, labels shrink to dots.</li>
+            <li><strong>Keys</strong>, once you've clicked in the picture:
+                <ul>
+                    <li><kbd>F</kbd> fits the picture to the window;</li>
+                    <li><kbd>Delete</kbd> or <kbd>H</kbd> hides the selected thing;</li>
+                    <li><kbd>P</kbd> pins or unpins it.</li>
+                </ul></li>
+        </ul>
+
+        <h3>The toolbar</h3>
+        <ul>
+            <li><strong>Fit</strong> and <strong>Re-layout</strong>. Re-layout lets go of everything you've pinned and arranges the picture afresh.</li>
+            <li><strong>Labels</strong> shows or hides the link labels.</li>
+            <li><strong>Group parallel links</strong> shows one label per pair of things, such as "child of +1", where there are several links between them. The original did the same.</li>
+            <li><strong>PNG</strong> saves the picture. <strong>Triples</strong> saves the links you can see as N-Triples, which the <a href="https://semantechs.co.uk/turtle-editor-viewer/" target="_blank" rel="noopener">Turtle Editor Viewer</a> can open.</li>
+        </ul>
+
+        <h3>Details of a selected thing</h3>
+        <p>The panel shows:</p>
+        <ul>
+            <li>its name;</li>
+            <li>its identifier, which links to the page it names;</li>
+            <li>its class;</li>
+            <li>how many of your inputs it connects, and how many paths pass through it;</li>
+            <li>which sources found it;</li>
+            <li>any equivalent identifiers in other sources.</li>
+        </ul>
+        <p>RelFinder then fetches a description, a picture and other values where the source has them. Three buttons act on it:</p>
+        <ul>
+            <li><strong>Hide</strong> removes it and every path through it from the picture.</li>
+            <li><strong>Add as input</strong> makes it one of the things to relate. Tick <em>add to the graph</em> before searching again to keep what you already have.</li>
+            <li><strong>Exclude from search</strong> hides it, and tells later searches never to pass through it. Use this for "hub" things that connect everything to everything, such as a country or a very general category.</li>
+        </ul>
+
+        <h2 id="filters">5. Filtering</h2>
+
+        <p>Once a search has found something, the <strong>Filter by</strong> tables appear. They are the original's four tabs plus one new one:</p>
+        <ul>
+            <li><strong>Length</strong>: how many links a path has. Ego networks have a row of their own, <em>ego network (neighbours)</em>, so they can be shown or hidden in one go.</li>
+            <li><strong>Class</strong>: what kind of thing was found, such as Person, Estate or Will. Where a source says something is a Banker, a Person and an Agent, only the most specific is used.</li>
+            <li><strong>Link</strong>: the kinds of link, such as "owns" or "child of". Two link types with the same name from different vocabularies show their prefix, as in "city (dbo)" and "city (dbp)".</li>
+            <li><strong>Connectivity</strong>: how many of your inputs a found thing is connected to. With three inputs, the things that connect all three are often the interesting ones. Things added by double-clicking a found thing connect to no input, and are counted under <em>no input</em>.</li>
+            <li><strong>Source</strong>: which endpoint, or your own data, a path was found in.</li>
+        </ul>
+        <p>Each row works the same way:</p>
+        <ul>
+            <li><strong>The checkbox</strong> shows or hides everything that depends on that row. Untick "located in" and every path that uses "located in" disappears. Things left with no visible path go with it.</li>
+            <li><strong>num</strong> shows how many are visible against how many were found. It counts paths for Length and Source, links for Link, and things for Class and Connectivity.</li>
+            <li><strong>Click the row</strong> to tint the matching parts of the picture pale green. Click again to clear the tint.</li>
+            <li><strong>only</strong>, which appears as you move over a row, shows that row alone.</li>
+            <li><strong>exclude</strong>, on the Link tab, also leaves that link type out of future searches.</li>
+            <li><strong>Show all / Hide all</strong> works on the whole tab. A tab with hidden rows carries an orange dot.</li>
+        </ul>
+        <p>A path is shown only when its length, every link on it and every thing along it are all shown. For connectivity, it is judged by the best-connected thing on it: a path is hidden if the highest connectivity level among its things is hidden. Both rules are the original's.</p>
+
+        <h2 id="sources">6. Sources: endpoints and your own data</h2>
+
+        <h3>Your own data (the local store)</h3>
+        <p>On the <strong>Sources</strong> tab you can load your own RDF in three ways: choose files or drop them on the box; give the address of a file; or paste Turtle.</p>
+        <ul>
+            <li><strong>Formats:</strong> Turtle, N-Triples, N-Quads, TriG, RDF/XML and N3, also gzipped (<code>.gz</code>).</li>
+            <li><strong>Files on GitHub:</strong> paste the address of the file's page, such as <code>https://github.com/pwin/SPARQL_Course/blob/main/data/bookshop-trail-1.1.ttl</code>. It is fetched from GitHub's raw-file server, which allows it. A file from any other server loads only if that server allows requests from other web pages (CORS).</li>
+            <li><strong>Where it's searched:</strong> inside your browser, by HOLOS compiled to WebAssembly. Loading a few hundred thousand triples takes about a second. Searching them is usually quicker than a single request to a public endpoint.</li>
+            <li><strong>What's indexed:</strong> the names it can suggest when you type are indexed as part of the load.</li>
+            <li><strong>Losing it:</strong> the store lives in the page, so reloading or closing the page empties it. <em>Empty the store</em> does the same on purpose.</li>
+        </ul>
+
+        <h3>SPARQL endpoints</h3>
+        <p>Up to five, each with:</p>
+        <ul>
+            <li>a tick box to switch it on or off;</li>
+            <li>a colour;</li>
+            <li>a <strong>Test</strong> button, which sends one small query and reports how long the answer took, or why it failed.</li>
+        </ul>
+        <p><em>Add endpoint</em> starts from a preset:</p>
+        <ul>
+            <li><strong>DBpedia.</strong> It leaves out links that join almost everything, such as Wikipedia's page links, categories and types.</li>
+            <li><strong>Wikidata.</strong> It follows direct statements only, and leaves out "instance of" and "subclass of".</li>
+            <li><strong>Any SPARQL endpoint.</strong></li>
+        </ul>
+        <p><strong>Settings</strong> on each endpoint controls:</p>
+        <ul>
+            <li>how requests are sent, how many at once, and how long to wait;</li>
+            <li>which label language to prefer;</li>
+            <li>how names are suggested;</li>
+            <li>which link types to ignore, or to keep to;</li>
+            <li>which properties hold names, types and subclasses;</li>
+            <li>which namespaces count as classes.</li>
+        </ul>
+
+        <h3>Several sources in one search</h3>
+        <p>Every switched-on source is searched, and the results are merged into one picture: a path found twice is kept once. If you chose an input from DBpedia, Wikidata knows it by a different identifier. RelFinder asks both sources for an <code>owl:sameAs</code> link and searches Wikidata for the matching item. The two then show as one box. If no match is found, that source is skipped for that input, and a note says so.</p>
+
+        <h3>If an endpoint won't answer</h3>
+        <p>RelFinder asks endpoints directly from your browser, so an endpoint has to allow requests from other web pages (CORS). DBpedia and Wikidata do. If the Test button reports that the request failed, that is the usual reason. A server administrator can fix it with a reverse proxy in front of the endpoint. Busy endpoints sometimes fail or time out. RelFinder asks again a couple of times before giving up, and the <strong>Log</strong> tab shows anything that still failed, with the query it sent and a button to copy it.</p>
+
+        <h2 id="sharing">7. Keeping, sharing and repeating a search</h2>
+        <ul>
+            <li><strong>Add to the graph.</strong> Tick this before <em>Find relations</em> and the new results join the picture rather than replacing it, as the original did when you declined to clear.</li>
+            <li><strong>Copy link</strong> copies an address that repeats the search: the inputs, the endpoints, any data loaded from a web address, the maximum links, the path shapes and the link types left out. Anyone who opens it gets the same search, even in a browser that has never used RelFinder. Data loaded from files on your own computer can't travel in a link, and RelFinder says so when you copy.</li>
+            <li><strong>Save what you found</strong> with the PNG and Triples buttons (<a href="#picture">section 4</a>).</li>
+        </ul>
+
+        <h3 id="links">Links that load data and start a search</h3>
+        <p>You can write the address yourself, to hand someone a dataset and a question in one link. Add these to the page address:</p>
+        <ul>
+            <li><code>?data=&lt;url&gt;</code>: load an RDF file into the local store. You can repeat it to load several files. <code>dot=</code> works too, as in the Turtle Editor Viewer, and so do <code>ttl=</code>, <code>rdf=</code> and <code>file=</code>. A GitHub page address is turned into the raw file's address.</li>
+            <li><code>&amp;format=turtle</code>: the file's format, if its name doesn't make it clear. The others are <code>ntriples</code>, <code>nquads</code>, <code>trig</code>, <code>rdfxml</code> and <code>n3</code>.</li>
+            <li><code>&amp;t=&lt;iri&gt;</code>: an input; repeat it for each. A short form such as <code>mm:StoneCourt</code> or <code>dbr:Berlin</code> works. To give a name, write <code>&lt;iri&gt;~&lt;name&gt;</code>; without one, RelFinder takes the name from the data. <code>input=</code> works too.</li>
+            <li><code>&amp;endpoint=&lt;url&gt;</code>: a SPARQL endpoint to search; repeatable, up to five. Add <code>~&lt;name&gt;</code> to name it. DBpedia and Wikidata get their usual settings.</li>
+            <li><code>&amp;len=3</code>: the most links between inputs, 1 to 6.</li>
+            <li><code>&amp;mode=all</code>: every direction pattern. The default is <code>relfinder</code>, the original's shapes.</li>
+            <li><code>&amp;limit=50</code>: results per query.</li>
+            <li><code>&amp;ignore=&lt;iri&gt;</code>: a link type never to follow; repeatable.</li>
+            <li><code>&amp;ego=&lt;iri&gt;</code>: show that thing's ego network. It is the same as giving it twice with <code>t=</code>. <code>&amp;egolimit=50</code> sets how many neighbours to fetch.</li>
+            <li><code>&amp;run=0</code>: set everything up but don't search yet. With two or more inputs, the search otherwise starts as soon as the data has loaded.</li>
+            <li><code>?example=bookshop-trail</code> or <code>?example=middlemarch</code>: run a built-in example.</li>
+        </ul>
+        <p>When a link names data or endpoints, only those are searched. Your other sources stay set up, but are switched off for that search. Remember to URL-encode addresses inside the link, especially their <code>#</code> and <code>&amp;</code> characters.</p>
+        <p>For example, this link loads the SPARQL course's graph from GitHub and asks how the authors Rhona Blackwood and Iolo Vaughan connect to The Inkwell bookshop, within four links:</p>
+        <p><a href="./?data=https://raw.githubusercontent.com/pwin/SPARQL_Course/main/data/bookshop-trail-1.1.ttl&amp;t=https://example.org/bookshop-trail/author-rhona-blackwood&amp;t=https://example.org/bookshop-trail/author-iolo-vaughan&amp;t=https://example.org/bookshop-trail/shop-inkwell&amp;len=4&amp;mode=all&amp;ignore=http://www.opengis.net/ont/geosparql%23hasGeometry&amp;ignore=http://www.opengis.net/ont/geosparql%23hasDefaultGeometry&amp;ignore=http://www.w3.org/2004/02/skos/core%23inScheme&amp;ignore=http://www.w3.org/2002/07/owl%23sameAs" target="_blank" rel="noopener"><code>?data=https://raw.githubusercontent.com/pwin/SPARQL_Course/main/data/bookshop-trail-1.1.ttl&amp;t=…author-rhona-blackwood&amp;t=…author-iolo-vaughan&amp;t=…shop-inkwell&amp;len=4&amp;mode=all&amp;ignore=…</code></a></p>
+        <p>Any public RDF file works the same way. A file the Turtle Editor Viewer can open with <code>?dot=</code> can be opened here by the same address.</p>
+
+        <h2 id="speed">8. Speed</h2>
+        <p>Searching your own data is fast. In tests, 90 path queries over the <em>Middlemarch</em> example took a fifth of a second. A graph of 300,000 triples answered 42 path queries in a quarter of a second.</p>
+        <p>Public endpoints are slower, and they vary. The same query to DBpedia took under a second one minute and many seconds the next. RelFinder makes the most of them:</p>
+        <ul>
+            <li>it sends the shortest paths first, so the first answers appear early;</li>
+            <li>it asks each endpoint a few things at a time, so one slow source holds up only itself;</li>
+            <li>it fetches names in batches;</li>
+            <li>it remembers answers, so the same search repeated in the same browser finishes in a moment.</li>
+        </ul>
+        <p>If a search drags:</p>
+        <ul>
+            <li>lower the maximum links;</li>
+            <li>leave <em>every direction pattern</em> off;</li>
+            <li>exclude hub things and link types that connect everything;</li>
+            <li>press <strong>Stop</strong>; everything found so far stays.</li>
+        </ul>
+
+        <h2 id="privacy">9. Where your data goes</h2>
+        <ul>
+            <li><strong>Your own data never leaves the browser.</strong> Files, addresses and pasted text are read and searched inside the page.</li>
+            <li><strong>A link can name a file to load.</strong> <code>?data=https://…</code> makes your browser fetch whatever address the link names, and <code>endpoint=</code> makes it query that endpoint. That is the point of such links, but treat one like any other link from someone you don't know.</li>
+            <li><strong>Searches go to the endpoints you switch on, and nowhere else.</strong> The queries contain the identifiers of your inputs and of what was found.</li>
+            <li><strong>Typing into an input box</strong> sends what you've typed to the suggestion service of each switched-on source: Wikipedia's search for DBpedia, Wikidata's search for Wikidata, or the endpoint itself.</li>
+            <li><strong>Clicking a thing</strong> asks its source for a description, and may load a picture from wherever the source says it lives, such as Wikimedia Commons.</li>
+            <li><strong>Stored in your browser, and only there:</strong> your sources and settings, and a week of cached answers. <em>Clear the cache</em> on the Sources tab empties the cache. There are no cookies and no account, and nothing is sent to Semantechs.</li>
+        </ul>
+
+        <h2 id="credits">10. Credits and references</h2>
+
+        <p><strong>RelFinder</strong> was conceived and built by Philipp Heim, Sebastian Hellmann, Jens Lehmann, Steffen Lohmann and Timo Stegemann. Its interface was described by Steffen Lohmann, Philipp Heim, Timo Stegemann and Jürgen Ziegler, and its way of searching for connections comes from the DBpedia Relationship Finder of Jens Lehmann, Jörg Schüppel and Sören Auer. The original source code is published by the Visual Data Web group at <a href="https://github.com/VisualDataWeb/RelFinder" target="_blank" rel="noopener">github.com/VisualDataWeb/RelFinder</a>, under the GNU GPL version 3.</p>
+        <p>This version was written anew for the web by Semantechs. It reuses the authors' ideas and design, but none of their code, which was ActionScript for Adobe Flash. Any faults in it are ours, not theirs. If you use RelFinder in your work, please cite the original papers:</p>
+
+        <ol class="refs">
+            <li>Lehmann, J., Schüppel, J. and Auer, S. (2007). Discovering Unknown Connections – the DBpedia Relationship Finder. In <em>Proceedings of the 1st Conference on Social Semantic Web (CSSW 2007)</em>, Lecture Notes in Informatics P-113, pp. 99–109. <a href="https://dl.gi.de/handle/20.500.12116/22392" target="_blank" rel="noopener">GI Digital Library</a>.</li>
+            <li>Heim, P., Hellmann, S., Lehmann, J., Lohmann, S. and Stegemann, T. (2009). RelFinder: Revealing Relationships in RDF Knowledge Bases. In <em>Semantic Multimedia: 4th International Conference on Semantic and Digital Media Technologies (SAMT 2009)</em>, Lecture Notes in Computer Science 5887, pp. 182–187. Springer. <a href="https://doi.org/10.1007/978-3-642-10543-2_21" target="_blank" rel="noopener">doi:10.1007/978-3-642-10543-2_21</a>.</li>
+            <li>Lohmann, S., Heim, P., Stegemann, T. and Ziegler, J. (2010). The RelFinder User Interface: Interactive Exploration of Relationships between Objects of Interest. In <em>Proceedings of the 15th International Conference on Intelligent User Interfaces (IUI '10)</em>, pp. 421–422. ACM. <a href="https://doi.org/10.1145/1719970.1720052" target="_blank" rel="noopener">doi:10.1145/1719970.1720052</a>; also on <a href="https://www.researchgate.net/publication/221608270_The_RelFinder_user_interface_interactive_exploration_of_relationships_between_objects_of_interest" target="_blank" rel="noopener">ResearchGate</a>.</li>
+            <li>Heim, P., Lohmann, S. and Stegemann, T. (2010). Interactive Relationship Discovery via the Semantic Web. In <em>The Semantic Web: Research and Applications (ESWC 2010)</em>, Lecture Notes in Computer Science 6088, pp. 303–317. Springer. <a href="https://doi.org/10.1007/978-3-642-13486-9_21" target="_blank" rel="noopener">doi:10.1007/978-3-642-13486-9_21</a>.</li>
+        </ol>
+
+        <h3>Also built on</h3>
+        <ul>
+            <li><strong>HOLOS</strong>, a triplestore and SPARQL 1.2 engine, here as its WebAssembly build <a href="https://www.npmjs.com/package/holos-wasm" target="_blank" rel="noopener">holos-wasm</a>. It also runs the <a href="https://semantechs.co.uk/turtle-editor-viewer/" target="_blank" rel="noopener">Turtle Editor Viewer</a>.</li>
+            <li><a href="https://d3js.org/d3-force" target="_blank" rel="noopener">d3-force</a> for the layout, and <a href="https://react.dev/" target="_blank" rel="noopener">React</a> and <a href="https://vite.dev/" target="_blank" rel="noopener">Vite</a> for the page.</li>
+            <li><em>Middlemarch</em> by George Eliot (1871–72), the public-domain novel behind the example data. The facts are the plot's, simplified.</li>
+        </ul>
+
+        <div class="footer">
+            <p>RelFinder for <a href="https://semantechs.co.uk" target="_blank" rel="noopener">Semantechs</a> v0.3.0</p>
+        </div>
+    </div>
+</body>
+</html>
