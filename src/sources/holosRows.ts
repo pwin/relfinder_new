@@ -1,12 +1,8 @@
+import type { QueryResult, SelectRow, Term as HolosTerm } from 'semops-wasm'
 import type { Row, Rows, Term } from '@/rdf/terms'
 
-/** A term as holos-wasm returns it from SELECT: RDF/JS shape. */
-export interface HolosTerm {
-  termType: string
-  value: string
-  language?: string
-  datatype?: { value: string }
-}
+// HOLOS returns SELECT rows as RDF/JS-shaped terms. The shapes are SemOps System's own
+// declarations (semops-wasm 0.34.2 and later), so they are not repeated here.
 
 const XSD_STRING = 'http://www.w3.org/2001/XMLSchema#string'
 
@@ -28,10 +24,12 @@ export function fromHolosTerm(term: HolosTerm): Term {
   }
 }
 
-/** A holos-wasm SELECT result as rows. Refuses anything that is not a SELECT. */
-export function fromHolosSelect(result: unknown): Rows {
-  if (!Array.isArray(result)) throw new Error('not a SELECT query')
-  const src = result as Record<string, HolosTerm>[] & { variables?: string[] }
+/** A HOLOS SELECT result as rows. Refuses anything that is not a SELECT. */
+export function fromHolosSelect(result: QueryResult): Rows {
+  if (!Array.isArray(result) || (result.length > 0 && typeof result[0] === 'string')) {
+    throw new Error('not a SELECT query')
+  }
+  const src = result as SelectRow[] & { variables?: string[] }
   const rows: Row[] = new Array(src.length)
   for (let i = 0; i < src.length; i += 1) {
     const row: Row = {}

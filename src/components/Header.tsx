@@ -18,7 +18,7 @@ export default function Header() {
         <span className="header-title">RelFinder · relationships between resources</span>
       </div>
       <span className="header-content">
-        <span className="header-engine" title="Local queries run in holos-wasm, the WebAssembly build of the HOLOS triplestore">
+        <span className="header-engine" title="Local queries run in HOLOS, the triplestore in SemOps System, compiled to WebAssembly (semops-wasm)">
           SPARQL by HOLOS (WebAssembly)
         </span>
         <button className="help-button" onClick={() => openGuide()} title="How to use RelFinder" aria-label="How to use RelFinder">

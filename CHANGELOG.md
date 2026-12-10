@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — 10 December 2026
+
+- **SemOps System.** The local store is HOLOS from SemOps System 0.34.2 (`semops-wasm`), in place of `holos-wasm` 0.26.1: HOLOS moved into SemOps System, and is released there now. It is the engine the Turtle Editor Viewer and Kinfold run. RelFinder uses the same parts of it as before (loading a file, `SELECT`, the store's size), and every format it loads is still read, `n3` included.
+- **The engine's own TypeScript types.** SELECT rows are typed by the package's declarations, so `sources/holosRows.ts` no longer declares its own term shape.
+- **A larger download.** The engine is 7.1 MB, from 4.8 MB, because one module now carries all of SemOps System: the SHACL engine, the reasoner and the RDF parsers beside HOLOS. It still loads in a worker, once per visit.
+
 ## 0.3.0 — 8 November 2026
 
 - **Ego networks.** Giving the same input twice is no longer an error: it shows that node's ego network. That is everything the node is the subject of (resources, and values in the chosen language), plus the links among those neighbours and from them back to the node. Other inputs are searched as before, so X, X, Y gives X's ego network and the paths between X and Y. The node's own name is not repeated as a separate box.

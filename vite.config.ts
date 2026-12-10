@@ -11,7 +11,7 @@ export default defineConfig({
     alias: { '@': resolve(__dirname, 'src') },
   },
   server: { port: 5173 },
-  // The local store runs in a module worker, which imports the holos-wasm glue.
+  // The local store runs in a module worker, which imports the semops-wasm glue.
   worker: { format: 'es' },
   build: {
     outDir: 'dist',
@@ -30,7 +30,7 @@ export default defineConfig({
     // Not pre-bundled: the wasm-bindgen glue resolves its .wasm relative to itself, and
     // esbuild's optimiser rewrites that path. The worker instantiates the binary by hand
     // from a `?url` asset instead (see src/sources/store.worker.ts).
-    exclude: ['holos-wasm'],
+    exclude: ['semops-wasm'],
   },
   test: {
     environment: 'node',

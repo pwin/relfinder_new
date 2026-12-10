@@ -1,12 +1,14 @@
 /// <reference lib="webworker" />
-import * as glue from 'holos-wasm/holos_wasm_bg.js'
-import wasmUrl from 'holos-wasm/holos_wasm_bg.wasm?url'
+import * as glue from 'semops-wasm/semops_wasm_bg.js'
+import wasmUrl from 'semops-wasm/semops_wasm_bg.wasm?url'
 import { localName, type Rows, type Term } from '@/rdf/terms'
 import { fromHolosSelect } from './holosRows'
 import type { WorkerRequest, WorkerResponse } from './localProtocol'
 
 /**
- * The local store: holos-wasm, the WebAssembly build of the HOLOS triplestore, in a worker.
+ * The local store: HOLOS, the triplestore and SPARQL engine in SemOps System, in a worker.
+ * `semops-wasm` is SemOps System's WebAssembly build; it replaced `holos-wasm` when HOLOS
+ * moved into SemOps System, and is the same engine the Turtle Editor Viewer and Kinfold run.
  *
  * In a worker so that loading a large file, building the search index and answering path
  * queries never hold up the page: the graph keeps animating and the inputs keep responding
@@ -41,7 +43,7 @@ const LABELS = [
 
 function engine(): Promise<void> {
   ready ??= (async () => {
-    const imports = { './holos_wasm_bg.js': glue as unknown as WebAssembly.ModuleImports }
+    const imports = { './semops_wasm_bg.js': glue as unknown as WebAssembly.ModuleImports }
     let instance: WebAssembly.Instance
     try {
       // Compiles while it downloads. Needs the server to say application/wasm.

@@ -1,7 +1,7 @@
 /**
  * The one term model the app uses, whichever engine answered.
  *
- * Remote endpoints answer in SPARQL Results JSON and holos-wasm answers in RDF/JS shape; both
+ * Remote endpoints answer in SPARQL Results JSON and HOLOS (semops-wasm) answers in RDF/JS shape; both
  * are converted to this at the edge, so nothing past `sources/` knows which one it was.
  * Short field names because a search can hold tens of thousands of these.
  */

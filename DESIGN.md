@@ -56,7 +56,7 @@ This is the working-out behind the app. [ORIGINAL-RELFINDER.md](ORIGINAL-RELFIND
                 │        ┌────────┴─────────────────────────┐
                 │        ▼                                  ▼
                 │   local store (Web Worker)          remote endpoints (fetch)
-                │   holos-wasm: load, index, SELECT   GET or form POST, no preflight,
+                │   semops-wasm: load, index, SELECT  GET or form POST, no preflight,
                 │                                     retries, timeout, IndexedDB cache
                 │        └────────┬─────────────────────────┘
                 ▼                 ▼
@@ -97,8 +97,8 @@ This is the working-out behind the app. [ORIGINAL-RELFINDER.md](ORIGINAL-RELFIND
 
 ## Limits, and what would come next
 
-- **Local data does not survive a reload.** holos-wasm is in-memory. Keeping the loaded files in OPFS or IndexedDB and reloading them at start-up would fix it.
-- **A query running in the local engine cannot be cancelled**, and very long "every direction" searches on large local graphs can run for a while. The page stays responsive because the engine is in a worker. Two fixes are possible: a cooperative deadline in the engine, which the holos-wasm README names as the one reduction worth revisiting; or a worker that can be terminated, plus reloading.
+- **Local data does not survive a reload.** The local store is in memory. Keeping the loaded files in OPFS or IndexedDB and reloading them at start-up would fix it.
+- **A query running in the local engine cannot be cancelled**, and very long "every direction" searches on large local graphs can run for a while. The page stays responsive because the engine is in a worker. Two fixes are possible: a cooperative deadline in the engine, which semops-wasm does not offer (only its reasoner takes a budget); or a worker that can be terminated, plus reloading.
 - **Remote blank nodes** cannot be asked about again, so they keep the label "(blank node)".
 - **Generic endpoints' autocomplete** uses `CONTAINS` over the label properties. That is slow on large stores; the Virtuoso option uses its full-text index. DBpedia uses Wikipedia's title search, because DBpedia's own index took 5–10 s per keystroke when measured and its Lookup service did not answer.
 - **No CORS proxy is built in.** An endpoint that sends no CORS headers needs one in front of it.
