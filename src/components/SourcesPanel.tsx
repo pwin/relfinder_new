@@ -115,7 +115,7 @@ function LocalCard({ source, onChange, language }: { source: SourceConfig; onCha
           <span className="dot" style={{ background: source.colour }} />
           <strong>Local store</strong>
         </label>
-        <span className="muted small">holos-wasm, in this browser</span>
+        <span className="muted small">HOLOS (SemOps System), in this browser</span>
       </div>
       <div className="store-stats">
         {stats.size ? (

@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { Store } from 'holos-wasm-node'
+import { Store } from 'semops-wasm-node'
 import { fromHolosSelect } from '@/sources/holosRows'
 import { egoInterlinks, egoLinks, rowsToPaths } from './parsePaths'
 import { buildEgoLinksQuery, buildEgoQuery, buildPathQuery, countPathQueries, shapesFor, shapesUpTo, type PathQueryOptions } from './pathQueries'
@@ -68,7 +68,7 @@ describe('path shapes', () => {
   })
 })
 
-describe('path queries, run against holos-wasm', () => {
+describe('path queries, run against HOLOS (semops-wasm-node)', () => {
   const store = new Store()
   store.loadTurtle(DATA, undefined)
 
@@ -120,7 +120,7 @@ describe('path queries, run against holos-wasm', () => {
   })
 })
 
-describe('ego network queries, run against holos-wasm', () => {
+describe('ego network queries, run against HOLOS (semops-wasm-node)', () => {
   const store = new Store()
   store.loadTurtle(
     `<urn:e:X> <urn:p:knows> <urn:e:a> ; <urn:p:owns> <urn:e:b> ; <urn:p:name> "Ex"@en , "Ix"@fr ; <urn:p:skip> <urn:e:s> .

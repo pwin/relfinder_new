@@ -2,7 +2,7 @@
 
 Pick two or more resources, choose how many links may lie between them, and see every path that connects them as a graph you can filter. It is a rebuild of [RelFinder](https://github.com/VisualDataWeb/RelFinder) (Flash, 2009–2012) as a Vite and React app. The changes:
 
-- **One SPARQL engine.** Local data is searched by [holos-wasm](https://www.npmjs.com/package/holos-wasm), the WebAssembly build of the HOLOS store in `C:\repos\new_triplestore_sparql_engine`. Comunica is not used.
+- **One SPARQL engine.** Local data is searched by HOLOS, the triplestore and SPARQL engine in [SemOps System](https://github.com/pwin/SemopsSystem), through its WebAssembly build [semops-wasm](https://www.npmjs.com/package/semops-wasm). It is the same engine the Turtle Editor Viewer and Kinfold run. Comunica is not used.
 - **Several sources at once.** Up to five SPARQL endpoints and the local store are searched together, and the results are merged into one graph.
 - **The original's interaction.** It keeps RelFinder's filters for length, class, link type and connectivity, and adds filters for source and for individual nodes. Every edge label is its own box in the layout. The inputs are pinned round an ellipse.
 - **The editor's look.** It uses turtle-editor-viewer's palette and header.
@@ -17,7 +17,7 @@ Further reading:
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # 39 tests; path queries run against the real engine via holos-wasm-node
+npm test           # 39 tests; path queries run against the real engine via semops-wasm-node
 npm run build      # dist/, servable from any static host or sub-folder
 npm run preview    # serve dist/ on http://localhost:4173
 npm run site       # build, then copy dist/ into ../../semantechs/relfinder for the website
@@ -124,7 +124,7 @@ The 4.8 MB WebAssembly binary (1.6 MB gzipped) is fetched only when something is
 | `src/search/scheduler.ts` | A queue per source with a concurrency limit, in priority order, cancellable |
 | `src/search/enrich.ts` | The queries for labels, types and superclasses, and the choice of most specific class |
 | `src/model/graphModel.ts` | Paths, resources, links and the facets, with the original's visibility rules |
-| `src/sources/store.worker.ts` | holos-wasm in a Web Worker: loading, the search index and SELECT |
+| `src/sources/store.worker.ts` | HOLOS (semops-wasm) in a Web Worker: loading, the search index and SELECT |
 | `src/sources/remote.ts`, `cache.ts`, `lookup.ts` | Endpoint requests with retries, the IndexedDB cache, and autocomplete |
 | `src/graph/layout.ts`, `boxCollide.ts`, `renderer.ts`, `GraphCanvas.tsx` | Force layout, rectangle collision, canvas drawing and interaction |
 | `src/components/` | Inputs, filters, info panel, sources, query log, status |

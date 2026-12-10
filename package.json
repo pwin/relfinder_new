@@ -1,9 +1,9 @@
 {
   "name": "relfinder-wasm",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
-  "description": "Finds and shows the relationships between RDF resources across up to five SPARQL endpoints and a local HOLOS store compiled to WebAssembly",
+  "description": "Finds and shows the relationships between RDF resources across up to five SPARQL endpoints and a local HOLOS store from SemOps System, compiled to WebAssembly",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
@@ -17,9 +17,9 @@
   },
   "dependencies": {
     "d3-force": "^3.0.0",
-    "holos-wasm": "^0.26.1",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "semops-wasm": "^0.34.2"
   },
   "devDependencies": {
     "@types/d3-force": "^3.0.10",
@@ -27,7 +27,7 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^5.2.0",
-    "holos-wasm-node": "^0.26.1",
+    "semops-wasm-node": "^0.34.2",
     "typescript": "^5.9.3",
     "vite": "^7.3.6",
     "vitest": "^4.1.11"
