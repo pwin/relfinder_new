@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 — 15 December 2026
+
+- **SemOps System 0.35.0.** The local store moves from 0.34.2 to 0.35.0, with the Turtle Editor Viewer and Kinfold. The release adds GeoSPARQL's last function and widens its set operations; nothing RelFinder uses changes, and both examples find the same paths as on 0.34.2.
+
 ## 0.4.0 — 10 December 2026
 
 - **SemOps System.** The local store is HOLOS from SemOps System 0.34.2 (`semops-wasm`), in place of `holos-wasm` 0.26.1: HOLOS moved into SemOps System, and is released there now. It is the engine the Turtle Editor Viewer and Kinfold run. RelFinder uses the same parts of it as before (loading a file, `SELECT`, the store's size), and every format it loads is still read, `n3` included.
