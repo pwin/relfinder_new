@@ -1,6 +1,6 @@
 {
   "name": "relfinder-wasm",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "private": true,
   "type": "module",
   "description": "Finds and shows the relationships between RDF resources across up to five SPARQL endpoints and a local HOLOS store from SemOps System, compiled to WebAssembly",

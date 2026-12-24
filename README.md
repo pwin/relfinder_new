@@ -49,7 +49,7 @@ The full guide for users is [public/user-guide.html](public/user-guide.html). Th
   - *only* shows just that row;
   - on the Link tab, *exclude* also leaves the link type out of future searches.
 - **The graph:**
-  - click a resource to highlight the paths through it in red and show its details;
+  - click a resource to highlight the paths through it in red and show its details. Its picture, where the data gives one (`foaf:depiction`, `dbo:thumbnail`, `schema:image` or Wikidata's P18), stays in view at the bottom of the side panel, scaled to fit. Click it to see it larger, in a window that closes when it loses focus: a click anywhere else, or **Esc**. Wikimedia Commons pictures are fetched at about the size they are shown;
   - double-click a node to add its ego network: everything it links to, and the links among those;
   - drag a node to pin it, and press **P** (or **Re-layout**) to release it;
   - scroll to zoom, and drag the background to pan;
@@ -129,7 +129,8 @@ The 4.8 MB WebAssembly binary (1.6 MB gzipped) is fetched only when something is
 | `src/sources/store.worker.ts` | HOLOS (semops-wasm) in a Web Worker: loading, the search index and SELECT |
 | `src/sources/remote.ts`, `cache.ts`, `lookup.ts` | Endpoint requests with retries, the IndexedDB cache, and autocomplete |
 | `src/graph/layout.ts`, `boxCollide.ts`, `renderer.ts`, `GraphCanvas.tsx` | Force layout, rectangle collision, canvas drawing and interaction |
-| `src/components/` | Inputs, filters, info panel, sources, query log, status |
+| `src/components/` | Inputs, filters, info panel, the picture window, sources, query log, status |
+| `src/rdf/images.ts` | Picture addresses: Commons copies scaled to a width, and each picture's Commons page |
 | `public/user-guide.html` | The how-to guide, with credits and references for the original RelFinder |
 | `scripts/publish-to-site.mjs` | Copies the build into the Semantechs website checkout |
 | `public/examples/middlemarch.ttl` | The example data: Stone Court, its owners and the money behind them, from *Middlemarch* |
