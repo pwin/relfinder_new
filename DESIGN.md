@@ -26,7 +26,7 @@ This is the working-out behind the app. [ORIGINAL-RELFINDER.md](ORIGINAL-RELFIND
 | Collapsing parallel relations under one label | The **Group parallel links** toggle |
 | Accumulating searches instead of clearing | **Add to the graph** |
 | The URL button | **Copy link** (`#t=…&src=…&len=…&run=1`) |
-| The info box: label, URI, image, abstract | `src/components/InfoPanel.tsx` |
+| The info box: label, URI, image, abstract | `src/components/InfoPanel.tsx`; the image larger in `PictureWindow.tsx` |
 | The status pill, top right, and the error log behind it | `StatusPill.tsx`, `QueryLog.tsx` |
 | Results arriving after Clear are discarded | A generation counter and `AbortController`; stale answers are dropped and in-flight requests cancelled |
 
