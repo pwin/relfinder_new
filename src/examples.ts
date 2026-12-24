@@ -21,6 +21,9 @@ const BT = 'https://example.org/bookshop-trail/'
 
 /** The SPARQL course's dataset, fetched from GitHub when the example runs. */
 export const BOOKSHOP_TRAIL_DATA = 'https://raw.githubusercontent.com/pwin/SPARQL_Course/main/data/bookshop-trail-1.1.ttl'
+/** The Empire: World History knowledge graph's RelFinder export, fetched from GitHub when the example runs. */
+export const WORLD_HISTORY_DATA = 'https://raw.githubusercontent.com/pwin/worldHistory/main/exports/relfinder-graph.nt'
+const WH = 'https://example.org/worldhistory/id/'
 const DBR = 'http://dbpedia.org/resource/'
 const WD = 'http://www.wikidata.org/entity/'
 
@@ -65,6 +68,24 @@ export const EXAMPLES: Example[] = [
         'http://www.w3.org/2002/07/owl#sameAs',
       ],
     },
+  },
+  {
+    id: 'world-history',
+    title: 'Gandhi, Nehru, Jinnah and the Partition of India (world history, from GitHub)',
+    note:
+      'A knowledge graph of the events the Empire: World History podcast discusses, with the people in them and their ' +
+      'families and places, from Wikidata. The paths run through the episodes that discuss them, a cause the podcast ' +
+      'gives (Direct Action Day led to Partition), and where they were born and died. The 60,000 triples are fetched ' +
+      'from the project’s repository and searched in the browser.',
+    sources: ['local'],
+    data: WORLD_HISTORY_DATA,
+    terminals: [
+      { iri: WH + 'Mahatma_Gandhi', label: 'Mahatma Gandhi', sourceId: 'local' },
+      { iri: WH + 'Jawaharlal_Nehru', label: 'Jawaharlal Nehru', sourceId: 'local' },
+      { iri: WH + 'Muhammad_Ali_Jinnah', label: 'Muhammad Ali Jinnah', sourceId: 'local' },
+      { iri: WH + 'Partition_of_India', label: 'Partition of India', sourceId: 'local' },
+    ],
+    settings: { maxLength: 3, mode: 'relfinder' },
   },
   {
     id: 'einstein-goedel',

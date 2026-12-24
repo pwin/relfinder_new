@@ -76,14 +76,15 @@ The full guide for users is [public/user-guide.html](public/user-guide.html). Th
   | `ignore=<iri>` | A link type never to follow. Repeatable. |
   | `ego=<iri>`, `egolimit=` | That node's ego network, which is the same as giving it twice with `t=`, and the most neighbours to fetch. |
   | `run=0` | Set up without searching. With two or more inputs, the search otherwise runs at once. |
-  | `example=<id>` | `middlemarch`, `bookshop-trail`, `einstein-goedel`, `einstein-goedel-both`, `car-makers` or `wikidata-scientists`. |
+  | `example=<id>` | `middlemarch`, `bookshop-trail`, `world-history`, `einstein-goedel`, `einstein-goedel-both`, `car-makers` or `wikidata-scientists`. |
 
   A link that names data or endpoints searches only those. For example, this loads the SPARQL course's graph from GitHub and relates two authors and a bookshop:
 
   `/relfinder/?data=https://raw.githubusercontent.com/pwin/SPARQL_Course/main/data/bookshop-trail-1.1.ttl&t=https://example.org/bookshop-trail/author-rhona-blackwood&t=https://example.org/bookshop-trail/author-iolo-vaughan&t=https://example.org/bookshop-trail/shop-inkwell&len=4&mode=all`
-- **Examples.** Six are included:
+- **Examples.** Seven are included:
   - "Who owns Stone Court?": a land-ownership question from George Eliot's *Middlemarch*, run entirely in the browser;
   - the Bookshop Trail: the knowledge graph shared by the Semantechs SPARQL, SHACL and Ontology courses, fetched from [github.com/pwin/SPARQL_Course](https://github.com/pwin/SPARQL_Course) and searched in the browser;
+  - world history: Gandhi, Nehru, Jinnah and the Partition of India in the knowledge graph of the events the *Empire: World History* podcast discusses, fetched from [github.com/pwin/worldHistory](https://github.com/pwin/worldHistory) (60,000 triples) and searched in the browser. The paths run through the episodes, a cause the podcast gives, and places of birth and death;
   - two of the original's own demonstrations, Einstein and Gödel, and BMW, Porsche and Volkswagen, on DBpedia;
   - Einstein and Gödel across DBpedia and Wikidata together;
   - Curie and Einstein on Wikidata.
@@ -92,11 +93,12 @@ Endpoints are queried straight from the page, so they must allow cross-origin re
 
 ## How fast it is
 
-All figures were measured on 8 November 2026 in headless Edge on this machine, using the production build. Headless Edge draws in software, so a normal browser draws faster.
+All figures were measured on 8 November 2026 (the world-history row on 24 December) in headless Edge on this machine, using the production build. Headless Edge draws in software, so a normal browser draws faster.
 
 | Case | Result |
 |---|---|
 | Middlemarch example, local store: 3 inputs, up to 4 links, every direction pattern | 90 path queries plus labels and classes in 0.2 s; 42 paths |
+| World-history example, local store: 60,610 triples fetched from GitHub, 4 inputs, up to 3 links | 72 path queries in 0.24 s; 14 paths; 2.2 s from opening the page to the finished picture, download included |
 | Synthetic graph, local store, 64,000 triples | Loaded and indexed in 0.38 s; 42 path queries in 71 ms of engine time |
 | Synthetic graph, local store, 304,000 triples | Loaded in 1.1 s; 42 path queries in 217 ms; 827 paths, 291 resources, 1,068 links |
 | Drawing that 304,000-triple result | 4.9 ms of physics and 3.1 ms of drawing per frame on average; hiding a link type 2.5 ms; nothing runs once the layout settles |

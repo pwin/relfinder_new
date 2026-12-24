@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { Store } from 'semops-wasm-node'
 import { fromHolosSelect } from '@/sources/holosRows'
+import { EXAMPLES, WORLD_HISTORY_DATA } from '@/examples'
 import { egoInterlinks, egoLinks, rowsToPaths } from './parsePaths'
 import { buildEgoLinksQuery, buildEgoQuery, buildPathQuery, countPathQueries, shapesFor, shapesUpTo, type PathQueryOptions } from './pathQueries'
 
@@ -171,6 +172,37 @@ describe.skipIf(!existsSync(TRAIL))('the Bookshop Trail example', () => {
       }
     }
     expect(keys.size).toBe(22)
+  })
+})
+
+// The world-history graph's RelFinder export, from a sibling checkout of pwin/worldHistory
+// (the file the example fetches from GitHub). Skipped where that checkout is absent.
+const WORLD_HISTORY = new URL('../../../WorldHistory/exports/relfinder-graph.nt', import.meta.url)
+describe.skipIf(!existsSync(WORLD_HISTORY))('the world-history example', () => {
+  it('connects Gandhi, Nehru, Jinnah and the Partition through episodes, a cause and places', () => {
+    const ex = EXAMPLES.find(e => e.id === 'world-history')!
+    expect(ex.data).toBe(WORLD_HISTORY_DATA)
+    const store = new Store()
+    store.loadTurtle(readFileSync(WORLD_HISTORY, 'utf8'), undefined)
+    const ignored = ['http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/2002/07/owl#sameAs', 'http://www.w3.org/2000/01/rdf-schema#label']
+    const inputs = ex.terminals.map(t => t.iri)
+    const routes = new Set<string>()
+    const keys = new Set<string>()
+    for (let i = 0; i < inputs.length; i++) {
+      for (let j = i + 1; j < inputs.length; j++) {
+        for (const shape of shapesUpTo(ex.settings!.maxLength!, ex.settings!.mode!)) {
+          const q = buildPathQuery(inputs[i], inputs[j], shape, { ...opts, ignoredPredicates: ignored })
+          for (const p of rowsToPaths(fromHolosSelect(store.query(q, undefined)).rows, inputs[i], inputs[j], shape, 'local')) {
+            keys.add(p.key)
+            routes.add(p.steps.map(s => s.p.replace(/^.*[/#]/, '')).join('/'))
+          }
+        }
+      }
+    }
+    expect(keys.size).toBe(14)
+    expect(routes).toContain('isAbout/isAbout') // an episode that discusses two of them
+    expect(routes).toContain('isAbout/isAbout/ledTo') // episode 280: Jinnah, and Direct Action Day, which led to Partition
+    expect(routes).toContain('hasPlaceOfBirth/isGeoContainedIn/occursIn') // born where Partition happened
   })
 })
 

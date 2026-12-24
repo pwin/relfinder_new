@@ -137,6 +137,8 @@
 
         <p><strong>The Bookshop Trail</strong> example runs a search over the knowledge graph shared by the Semantechs <a href="https://semantechs.co.uk/SPARQL_Course/" target="_blank" rel="noopener">SPARQL</a>, SHACL and Ontology courses: invented bookshops in real British towns, with their authors, books, events and stock. The example fetches the data from the <a href="https://github.com/pwin/SPARQL_Course" target="_blank" rel="noopener">course repository on GitHub</a> and asks how two authors, Ines Calloway and Agnes Varden, connect to the Ex Libris bookshop. The search itself runs in your browser.</p>
 
+        <p><strong>Gandhi, Nehru, Jinnah and the Partition of India</strong> searches a knowledge graph of world history: the events the <em>Empire: World History</em> podcast discusses, the people in them, their families, and where they were born and died, from Wikidata. The example fetches it from the <a href="https://github.com/pwin/worldHistory" target="_blank" rel="noopener">project's repository on GitHub</a> (about 1 MB to download) and asks how the four connect within three links. The answer runs through the episodes that discuss them, the podcast's view that Direct Action Day led to Partition, and the places they were born in. Click a node to see its picture, where it has one.</p>
+
         <h3>What you're looking at</h3>
         <ul>
             <li><strong>The left panel</strong> has three tabs:
@@ -310,7 +312,7 @@
             <li><code>&amp;ignore=&lt;iri&gt;</code>: a link type never to follow; repeatable.</li>
             <li><code>&amp;ego=&lt;iri&gt;</code>: show that thing's ego network. It is the same as giving it twice with <code>t=</code>. <code>&amp;egolimit=50</code> sets how many neighbours to fetch.</li>
             <li><code>&amp;run=0</code>: set everything up but don't search yet. With two or more inputs, the search otherwise starts as soon as the data has loaded.</li>
-            <li><code>?example=bookshop-trail</code> or <code>?example=middlemarch</code>: run a built-in example.</li>
+            <li><code>?example=bookshop-trail</code>, <code>?example=world-history</code> or <code>?example=middlemarch</code>: run a built-in example.</li>
         </ul>
         <p>When a link names data or endpoints, only those are searched. Your other sources stay set up, but are switched off for that search. Remember to URL-encode addresses inside the link, especially their <code>#</code> and <code>&amp;</code> characters.</p>
         <p>For example, this link loads the SPARQL course's graph from GitHub and asks how the authors Rhona Blackwood and Iolo Vaughan connect to The Inkwell bookshop, within four links:</p>
@@ -361,10 +363,11 @@
             <li><strong>HOLOS</strong>, a triplestore and SPARQL 1.2 engine, part of <a href="https://github.com/pwin/SemopsSystem" target="_blank" rel="noopener">SemOps System</a>, here as its WebAssembly build <a href="https://www.npmjs.com/package/semops-wasm" target="_blank" rel="noopener">semops-wasm</a>. It also runs the <a href="https://semantechs.co.uk/turtle-editor-viewer/" target="_blank" rel="noopener">Turtle Editor Viewer</a> and <a href="https://semantechs.co.uk/kinfold/" target="_blank" rel="noopener">Kinfold</a>.</li>
             <li><a href="https://d3js.org/d3-force" target="_blank" rel="noopener">d3-force</a> for the layout, and <a href="https://react.dev/" target="_blank" rel="noopener">React</a> and <a href="https://vite.dev/" target="_blank" rel="noopener">Vite</a> for the page.</li>
             <li><em>Middlemarch</em> by George Eliot (1871–72), the public-domain novel behind the example data. The facts are the plot's, simplified.</li>
+            <li>The world-history example's graph, built from Wikidata (CC0) and Wikimedia Commons, with the causal links and episodes of the <em>Empire: World History</em> podcast; see its <a href="https://github.com/pwin/worldHistory" target="_blank" rel="noopener">repository</a> for sources and licences.</li>
         </ul>
 
         <div class="footer">
-            <p>RelFinder for <a href="https://semantechs.co.uk" target="_blank" rel="noopener">Semantechs</a> v0.4.1</p>
+            <p>RelFinder for <a href="https://semantechs.co.uk" target="_blank" rel="noopener">Semantechs</a> v0.4.2</p>
         </div>
     </div>
 </body>
