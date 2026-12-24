@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2 — 24 December 2026
+
+- **A world-history example.** *Gandhi, Nehru, Jinnah and the Partition of India* searches the knowledge graph of the events the *Empire: World History* podcast discusses, with the people in them, their families and places, from Wikidata. Like the Bookshop Trail, it fetches its data from GitHub (pwin/worldHistory, 60,610 triples) and searches it in the browser. Within three links it finds 14 paths: through the episodes that discuss them, the podcast's view that Direct Action Day led to Partition, and where they were born. `?example=world-history` runs it, and a test runs the same search on a sibling checkout of the data.
+
 ## 0.4.1 — 15 December 2026
 
 - **SemOps System 0.35.0.** The local store moves from 0.34.2 to 0.35.0, with the Turtle Editor Viewer and Kinfold. The release adds GeoSPARQL's last function and widens its set operations; nothing RelFinder uses changes, and both examples find the same paths as on 0.34.2.
