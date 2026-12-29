@@ -629,13 +629,105 @@ details > summary {
   gap: 6px;
 }
 
-.info-image {
+/* The selected node's picture, pinned below the scrolling panel: as wide as the panel allows and
+   at most a third of the window's height, so the controls above keep most of the room. */
+.side-picture {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 8px 12px 10px;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.side-picture:empty {
+  display: none;
+}
+
+button.side-picture-button {
+  display: block;
   max-width: 100%;
-  max-height: 200px;
-  object-fit: contain;
-  align-self: flex-start;
-  border-radius: 3px;
+  padding: 0;
+  line-height: 0;
+  background: var(--bg);
   border: 1px solid var(--border);
+  border-radius: 3px;
+  cursor: zoom-in;
+}
+
+button.side-picture-button:hover {
+  background: var(--bg);
+  border-color: var(--accent);
+}
+
+.side-picture-button img {
+  display: block;
+  max-width: 100%;
+  max-height: 33vh;
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+.side-picture-caption {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* The picture as large as fits, over the page; it closes when it loses the focus. */
+.picture-window {
+  position: fixed;
+  z-index: 1000;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  max-width: 94vw;
+  max-height: 94vh;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+  outline: none;
+}
+
+.picture-window img {
+  display: block;
+  max-width: 94vw;
+  max-height: calc(94vh - 64px);
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.picture-window-bar,
+.picture-window-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.picture-window-bar {
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+}
+
+.picture-window-foot {
+  border-top: 1px solid var(--border);
+}
+
+button.picture-window-close {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.picture-window-failed {
+  padding: 40px 60px;
+  font-size: 12px;
 }
 
 .info-description {

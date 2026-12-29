@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
+import PictureWindow from '@/components/PictureWindow'
 import type { GraphModel } from '@/model/graphModel'
+import { pictureUrl, pictureWidth } from '@/rdf/images'
 import { compact, localName, type Term } from '@/rdf/terms'
 import type { SearchEngine } from '@/search/engine'
 
@@ -12,6 +15,8 @@ interface Props {
   onExcludeLink: (iri: string) => void
   /** Adds the node's ego network to the graph, as double-clicking it does. */
   onExpand: (nodeId: string) => void
+  /** Where the selected node's picture goes: a slot pinned at the bottom of the side panel. */
+  pictureSlot?: HTMLElement | null
 }
 
 const DESCRIPTIONS = [
@@ -45,14 +50,16 @@ export default function InfoPanel(props: Props) {
   return <NodeInfo {...props} nodeId={sel.id} />
 }
 
-function NodeInfo({ engine, colours, language, onAddInput, onExcludeNode, onExpand, nodeId }: Props & { nodeId: string }) {
+function NodeInfo({ engine, colours, language, onAddInput, onExcludeNode, onExpand, pictureSlot, nodeId }: Props & { nodeId: string }) {
   const model = engine.model
   const node = model.nodes.get(nodeId)
   const [details, setDetails] = useState<{ sourceId: string; rows: { p: string; o: Term }[] }[] | null>(null)
+  const [enlarged, setEnlarged] = useState(false)
 
   useEffect(() => {
     let live = true
     setDetails(null)
+    setEnlarged(false)
     engine.details(nodeId).then(d => live && setDetails(d))
     return () => {
       live = false
@@ -73,8 +80,17 @@ function NodeInfo({ engine, colours, language, onAddInput, onExcludeNode, onExpa
     return undefined
   }
   const description = pick(DESCRIPTIONS, 'lit')
-  let image = pick(IMAGES, 'iri')
-  if (image?.startsWith('http://commons.wikimedia.org/wiki/Special:FilePath/')) image = image.replace('http://', 'https://') + '?width=320'
+  const image = pick(IMAGES, 'iri')
+  // The picture fills the side panel's width, so it is fetched at about that width.
+  const thumbWidth = pictureWidth(pictureSlot?.parentElement?.clientWidth ?? 380, devicePixelRatio)
+  const picture = image && (
+    <>
+      <button className="side-picture-button" onClick={() => setEnlarged(true)} title="See it larger" aria-label={`Picture of ${node.label}: see it larger`}>
+        <img src={pictureUrl(image, thumbWidth)} alt="" loading="lazy" referrerPolicy="no-referrer" />
+      </button>
+      <span className="side-picture-caption">{node.label}</span>
+    </>
+  )
   const visiblePaths = node.paths.filter(i => model.paths[i].visible).length
   const facts = rows
     .filter(r => r.o.t === 'lit' && !DESCRIPTIONS.includes(r.p) && (!r.o.lang || !language || r.o.lang.toLowerCase().startsWith(language)))
@@ -156,7 +172,8 @@ function NodeInfo({ engine, colours, language, onAddInput, onExcludeNode, onExpa
         )}
       </div>
       {details === null && node.kind === 'iri' && <div className="muted small">Loading details…</div>}
-      {image && <img className="info-image" src={image} alt="" loading="lazy" referrerPolicy="no-referrer" />}
+      {picture && (pictureSlot ? createPortal(picture, pictureSlot) : <div className="side-picture">{picture}</div>)}
+      {enlarged && image && <PictureWindow iri={image} title={node.label} onClose={() => setEnlarged(false)} />}
       {description && <p className="info-description">{description}</p>}
       {facts.length > 0 && (
         <details className="info-more">

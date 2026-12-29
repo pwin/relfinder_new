@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.3 — 24 December 2026
+
+- **Pictures stay in view.** A selected resource's picture used to sit below its details, at the foot of the scrolling panel, so it was often out of sight. It now has a place of its own at the bottom of the side panel, below the scrolling part: as wide as the panel, at most a third of the window's height, with the resource's name.
+- **Click a picture to see it larger,** in a window over the page that takes the focus and closes when it loses it: a click anywhere else, or **Esc**, which leaves the selection as it was. For a Wikimedia Commons picture it links to the file's page, with the author and licence.
+- **Commons pictures are fetched at the size they are shown.** A link that already asked for a width (as the world-history data's do) used to be sent with two, and Commons then sent a larger copy than needed; the width is now replaced, and chosen for the panel or the window and the screen's pixel density (`src/rdf/images.ts`, with tests).
+
 ## 0.4.2 — 24 December 2026
 
 - **A world-history example.** *Gandhi, Nehru, Jinnah and the Partition of India* searches the knowledge graph of the events the *Empire: World History* podcast discusses, with the people in them, their families and places, from Wikidata. Like the Bookshop Trail, it fetches its data from GitHub (pwin/worldHistory, 60,610 triples) and searches it in the browser. Within three links it finds 14 paths: through the episodes that discuss them, the podcast's view that Direct Action Day led to Partition, and where they were born. `?example=world-history` runs it, and a test runs the same search on a sibling checkout of the data.

@@ -239,6 +239,8 @@ export default function App() {
   }
 
   const gutter = useRef<{ x: number; w: number } | null>(null)
+  // The selected node's picture is drawn here, below the scrolling panel, so it stays in view.
+  const [pictureSlot, setPictureSlot] = useState<HTMLDivElement | null>(null)
 
   return (
     <div className="app">
@@ -405,12 +407,14 @@ export default function App() {
                   onExcludeNode={excludeNode}
                   onExcludeLink={excludeLink}
                   onExpand={expand}
+                  pictureSlot={pictureSlot}
                 />
               </>
             )}
             {tab === 'sources' && <SourcesPanel sources={sources} onChange={setSources} language={language} />}
             {tab === 'log' && <QueryLog engine={engine} colours={colours} />}
           </div>
+          <div className="side-picture" ref={setPictureSlot} />
         </aside>
         <div
           className="gutter"
