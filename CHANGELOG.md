@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.5 — 29 December 2026
+
+- **SemOps System 0.37.2.** The local store moves from 0.37.0 to 0.37.2, with the Turtle Editor Viewer and Kinfold. 0.37.1 fixes aggregates and `DISTINCT ?p` under `FROM`, which RelFinder's queries do not use, and 0.37.2 changes only a quality check; the three examples find the same paths as on 0.37.0.
+
 ## 0.4.4 — 29 December 2026
 
 - **SemOps System 0.37.0.** The local store moves from 0.35.0 to 0.37.0, with the Turtle Editor Viewer and Kinfold. 0.36.0 adds OWL 2 reasoning and changes how Turtle with a triple term is written, and 0.37.0 adds a query's algebra in SSE; nothing RelFinder uses changes, and the three examples find the same paths as on 0.35.0.
