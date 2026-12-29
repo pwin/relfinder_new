@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.4 — 29 December 2026
+
+- **SemOps System 0.37.0.** The local store moves from 0.35.0 to 0.37.0, with the Turtle Editor Viewer and Kinfold. 0.36.0 adds OWL 2 reasoning and changes how Turtle with a triple term is written, and 0.37.0 adds a query's algebra in SSE; nothing RelFinder uses changes, and the three examples find the same paths as on 0.35.0.
+
 ## 0.4.3 — 24 December 2026
 
 - **Pictures stay in view.** A selected resource's picture used to sit below its details, at the foot of the scrolling panel, so it was often out of sight. It now has a place of its own at the bottom of the side panel, below the scrolling part: as wide as the panel, at most a third of the window's height, with the resource's name.
